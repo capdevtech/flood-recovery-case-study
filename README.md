@@ -5,7 +5,7 @@
 **Scope:** Offsite colocation, hybrid identity, Exchange to Microsoft 365 migration, two-way backup and replication, ISP and switch redundancy, outage communications
 **Environment:** 35 home office staff, 40 consultants, 12 contractors, and 250+ employees at 13 retail locations
 
-> **Summary:** In 2019 the Arkansas River flood took out our only internet provider for about four days and the local cell network for nearly two. Email and the web application our field consultants depended on were both down, because everything ran in one building behind one connection. I redesigned the infrastructure so that losing the home office would no longer take email and our main application down with it. The next time the home office lost its internet connection, email kept working.
+> **Summary:** In 2019 the Arkansas River flood took out our only internet provider  for four to five days and the local cell network for nearly two. Email and the web application our field consultants depended on were both down, because everything ran in one building behind one connection. I redesigned the infrastructure so that losing the home office would no longer take email and our main application down with it. The next time the home office lost its internet connection, email kept working.
 
 ---
 
