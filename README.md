@@ -1,25 +1,25 @@
 # When the River Took Out the Internet: Redesigning for Resilience After the 2019 Arkansas River Flood
 
-**Role:** Director of IT, a regional company headquartered in Stuttgart, Arkansas
+**Role:** Director of IT, a multi-division company in Arkansas
 **When:** 2019 and the years that followed
 **Scope:** Offsite colocation, hybrid identity, Exchange to Microsoft 365 migration, two-way backup and replication, ISP and switch redundancy, outage communications
-**Environment:** 35 home office staff, 40 consultants, 12 contractors, and 250+ employees at 13 retail locations
+**Environment:** A home office, field consultants and contractors across the country, and a few hundred employees at retail locations
 
-> **Summary:** In 2019 the Arkansas River flood took out our only internet provider  for four to five days and the local cell network for nearly two. Email and the web application our field consultants depended on were both down, because everything ran in one building behind one connection. I redesigned the infrastructure so that losing the home office would no longer take email and our main application down with it. The next time the home office lost its internet connection, email kept working.
+> **Summary:** In 2019 the Arkansas River flood took out our only internet provider for four to five days and the local cell network for nearly two. Email and the web application our field consultants depended on were both down, because everything ran in one building behind one connection. I redesigned the infrastructure so that losing the home office would no longer take email and our main application down with it. The next time the home office lost its internet connection, email kept working.
 
 ---
 
 ## The problem
 
-Our home office in Stuttgart, Arkansas ran everything on premises: Exchange email, Active Directory, file and ERP servers, and the main web application that our consultants and contractors used every day. Stuttgart had very few internet options, so we depended on a single provider, Suddenlink.
+Our home office ran everything on premises: Exchange email, Active Directory, file and ERP servers, and the main web application that our consultants and contractors used every day. The town had very few internet options, so we depended on a single cable provider.
 
-During the 2019 Arkansas River flood, Suddenlink lost the cable that runs under the river, as they explained it to us. That cut internet service for the eastern part of the state.
+During the 2019 Arkansas River flood, the provider lost the cable that runs under the river, as they explained it to us. That cut internet service for the eastern part of the state.
 
 - **Internet was down for four to five days.**
 - **Cell service was down for about a day and a half to two days.**
 - Nobody could send or receive email, inside or outside the company.
-- 40 consultants and 12 contractors could not use the web application they depended on.
-- Our 13 retail locations kept running, but could not reach the home office.
+- Our field consultants and contractors could not use the web application they depended on.
+- Our retail locations kept running, but could not reach the home office.
 
 Everything that mattered lived in one building behind one connection. That was a single point of failure, and I should have addressed it before the flood exposed it.
 
@@ -33,25 +33,25 @@ A large part of my job that week was simply being the person people could bring 
 
 ### 2. Moved critical services out of the building
 
-Once we were through it, I set up a **colocation site in Little Rock** and moved the two services the business could least afford to lose:
+Once we were through it, I set up a **colocation site in another city** and moved the two services the business could least afford to lose:
 
-- **Exchange Server**, so email kept working if Stuttgart was cut off.
+- **Exchange Server**, so email kept working if the home office was cut off.
 - **Our main web application**, so consultants and contractors could keep working from the field.
 
-The colo connected back to Stuttgart over a **site-to-site IPsec VPN**.
+The colo connected back to the home office over a **site-to-site IPsec VPN**.
 
 ### 3. Adopted hybrid identity and moved email to Microsoft 365
 
-- Synced our on-premises Active Directory to **Azure AD** with **Azure AD Connect**, so one set of credentials worked on premises and in the cloud. Azure AD was the identity layer for cloud services, with domain controllers in **Little Rock** and **Stuttgart** behind it.
+- Synced our on-premises Active Directory to **Azure AD** with **Azure AD Connect**, so one set of credentials worked on premises and in the cloud. Azure AD was the identity layer for cloud services, with domain controllers at **the colo** and **the home office** behind it.
 - Migrated **Exchange from the colo to Microsoft 365**, then led the move to **Office 365** for home office staff, contractors, and consultants.
 
 ### 4. Backed up and replicated across sites with Veeam
 
-I used **Veeam Backup & Replication** to back up and replicate in **both directions** over the VPN: the virtual machines in Stuttgart to Little Rock, and the Exchange server at the colo back to Stuttgart. I scheduled the jobs so they finished overnight without competing with daytime traffic on the link. Losing either building would no longer mean losing its servers or its data.
+I used **Veeam Backup & Replication** to back up and replicate in **both directions** over the VPN: the virtual machines at the home office to the colo, and the Exchange server at the colo back to the home office. I scheduled the jobs so they finished overnight without competing with daytime traffic on the link. Losing either building would no longer mean losing its servers or its data.
 
 ### 5. Added a second internet provider
 
-As soon as a second provider became available in Stuttgart, I added one. Two connections that follow the same physical path can be cut by the same flood, so the route mattered as much as the second contract.
+As soon as a second provider became available in town, I added one. Two connections that follow the same physical path can be cut by the same flood, so the route mattered as much as the second contract.
 
 ### 6. Mapped the network and made the switches redundant
 
@@ -65,7 +65,7 @@ After the second ISP was in, I turned to the network inside the building. Redund
 flowchart LR
     Field["Consultants, contractors,<br/>retail locations"] -->|Internet| ISP1["Single ISP<br/>(cable under the river)"]
     ISP1 --> HQ
-    subgraph HQ["Stuttgart home office"]
+    subgraph HQ["Home office"]
         AD1["Active Directory"]
         EX1["Exchange Server"]
         WEB1["Main web application"]
@@ -84,12 +84,12 @@ flowchart TB
         AAD["Azure AD"]
     end
 
-    subgraph LRC["Little Rock colocation"]
+    subgraph LRC["Colocation site"]
         WEB["Main web application"]
         DCLR["Domain controller"]
     end
 
-    subgraph STG["Stuttgart home office"]
+    subgraph STG["Home office"]
         DCST["Domain controller"]
         VMS["File and ERP servers (VMs)"]
         VBR["Veeam backup server"]
@@ -109,8 +109,8 @@ flowchart TB
 
 ## Outcome
 
-- **The new design was tested by a real outage.** Before the second ISP was in place, the home office lost its internet connection again. This time Exchange, running at the Little Rock colo, kept working, and management kept getting email on their phones.
-- **Email and the main web application no longer depended on the home office.** 40 consultants and 12 contractors could keep working through a Stuttgart outage.
+- **The new design was tested by a real outage.** Before the second ISP was in place, the home office lost its internet connection again. This time Exchange, running at the colo, kept working, and management kept getting email on their phones.
+- **Email and the main web application no longer depended on the home office.** Field consultants and contractors could keep working through a home office outage.
 - **Each site's critical servers were backed up to the other**, so losing one building did not mean losing its data.
 - **Everyone moved to Office 365 on one identity**, including contractors and consultants.
 - **A second ISP** removed the single connection that had taken us down.
