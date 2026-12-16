@@ -15,7 +15,7 @@ Our home office in Stuttgart, Arkansas ran everything on premises: Exchange emai
 
 During the 2019 Arkansas River flood, Suddenlink lost the cable that runs under the river, as they explained it to us. That cut internet service for the eastern part of the state.
 
-- **Internet was down for about four days.**
+- **Internet was down for four to five days.**
 - **Cell service was down for about a day and a half to two days.**
 - Nobody could send or receive email, inside or outside the company.
 - 40 consultants and 12 contractors could not use the web application they depended on.
